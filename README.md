@@ -2,11 +2,13 @@
 
 A Spring Boot web application that lets you leave, edit, and delete reviews for restaurants. Built as a school project at Sheridan College.
 
+![Restaurant Reviews page](screenshot.png)
+
 ## Features
 
 - View all restaurant reviews in a table (restaurant, review text, star rating, cuisine type, date, and time)
 - Post a new review with a restaurant name, review text, a 1-5 star rating, and a restaurant type
-- Edit an existing review
+- Edit an existing review, keeping its original date and time
 - Delete a review
 - Date and time are recorded automatically when a review is posted
 - Comes pre-loaded with sample reviews so the page isn't empty on first launch
@@ -20,7 +22,7 @@ A Spring Boot web application that lets you leave, edit, and delete reviews for 
 - **H2** in-memory database
 - **Lombok** to reduce boilerplate in the model class
 - **Bootstrap 5** (loaded from a CDN) for styling
-- **JUnit 5** with Spring Boot Test
+- **JUnit** with Spring Boot Test and MockMvc
 - **Maven** (wrapper included)
 
 ## Getting Started
@@ -28,25 +30,27 @@ A Spring Boot web application that lets you leave, edit, and delete reviews for 
 ### Prerequisites
 
 - JDK 25 installed
-- If you open the project in Eclipse or IntelliJ, install the Lombok plugin
+- If you open the project in Eclipse or IntelliJ, set up Lombok support
 
 ### Run the application
 
 ```bash
 git clone https://github.com/smelaj/restaurant-review.git
 cd restaurant-review
-./mvnw spring-boot:run
+sh mvnw spring-boot:run
 ```
 
-On Windows, use `mvnw.cmd spring-boot:run` instead.
+On Windows, use `.\mvnw.cmd spring-boot:run` instead.
 
 Then open [http://localhost:8080](http://localhost:8080) in your browser.
 
 ### Run the tests
 
 ```bash
-./mvnw test
+sh mvnw test
 ```
+
+On Windows, use `.\mvnw.cmd test`. The tests cover loading the page, adding and deleting reviews, loading a review for editing and looking up an unknown ID.
 
 ## Database
 
@@ -69,24 +73,24 @@ src/
 │       ├── schema.sql                # Table definition
 │       ├── data.sql                  # Sample reviews
 │       └── application.properties
-└── test/java/                        # JUnit tests
+└── test/java/                        # Tests
 ```
 
 ## Routes
 
-| Method | Path                       | Description                          |
-|--------|----------------------------|--------------------------------------|
-| GET    | `/`                        | Show all reviews and the review form |
-| POST   | `/insertReview`            | Save a new review                    |
-| GET    | `/editReviewById/{id}`     | Load a review into the form to edit  |
-| GET    | `/deleteReviewById/{id}`   | Delete a review                      |
+| Method | Path                     | Description                          |
+|--------|--------------------------|--------------------------------------|
+| GET    | `/`                      | Show all reviews and the review form |
+| POST   | `/insertReview`          | Add a new review or update one       |
+| GET    | `/editReviewById/{id}`   | Load a review into the form to edit  |
+| GET    | `/deleteReviewById/{id}` | Delete a review                      |
 
 ## Possible Improvements
 
 - Add input validation (e.g. required fields, bounds on the star rating)
-- Make editing update the review in place instead of removing it first
+- Handle requests to edit a review that doesn't exist
 - Use POST or DELETE requests for deleting, rather than links
-- Add more tests for the controller and database layer
+- Add a test for saving an edited review
 - Switch to a file-based or external database so data persists
 
 ## Author
