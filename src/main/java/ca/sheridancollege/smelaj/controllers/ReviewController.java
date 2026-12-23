@@ -16,49 +16,40 @@ import ca.sheridancollege.smelaj.database.DatabaseAccess;
 
 @Controller
 public class ReviewController {
-	
+
 	@Autowired
 	private DatabaseAccess da;
-	
-	
+
 	@GetMapping("/")
 	public String index(Model model) {
-		
 		model.addAttribute("review", new Review());
 		model.addAttribute("reviewList", da.getAllReviews());
-		
 		return "index";
-		
 	}
-	
+
 	@PostMapping("/insertReview")
-	public String insertReview(@ModelAttribute Review review, Model model) {
-		
-		review.setReviewDate(LocalDate.now());
-		review.setReviewTime(LocalTime.now());
-		
-		da.insertReview(review);
-		model.addAttribute("review", new Review());
-		
+	public String insertReview(@ModelAttribute Review review) {
+		if (review.getId() == null) {
+			review.setReviewDate(LocalDate.now());
+			review.setReviewTime(LocalTime.now());
+			da.insertReview(review);
+		} else {
+			da.updateReview(review);
+		}
 		return "redirect:/";
-		
 	}
 
 	@GetMapping("/deleteReviewById/{id}")
-	public String deleteReviewById(Model model, @PathVariable("id") Long id) {
+	public String deleteReviewById(@PathVariable("id") Long id) {
 		da.deleteReviewById(id);
 		return "redirect:/";
-		
 	}
-	
+
 	@GetMapping("/editReviewById/{id}")
 	public String editReviewById(Model model, @PathVariable("id") Long id) {
-		
 		Review review = da.getReviewById(id).get(0);
 		model.addAttribute("review", review);
-		da.deleteReviewById(id);
 		model.addAttribute("reviewList", da.getAllReviews());
 		return "index";
-		
 	}
 }
